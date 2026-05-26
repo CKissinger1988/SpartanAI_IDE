@@ -1,17 +1,18 @@
 # SpartanAI IDE Agent Deck Console
 
-SpartanAI IDE is a terminal-first command center for running AI CLIs through
-[Agent Deck](https://github.com/asheshgoplani/agent-deck). It uses the same
-dark cyber-ops visual language as `C:\GitHub\SpartanAI_Security_Suite`: compact
-glass panels, cyan/emerald status accents, JetBrains Mono-inspired terminal
-layout, and operator-focused controls.
+SpartanAI IDE is a high-performance, terminal-first command center for orchestrating AI CLIs via [Agent Deck](https://github.com/asheshgoplani/agent-deck). Designed for operators who demand speed and transparency, it provides a unified interface for the world's most powerful AI engines with integrated resource management.
+
+## Key Features
+
+- **Multi-Engine Fleet:** Seamlessly switch between Gemini (default), Gemma, agy, Codex, Vibe, Copilot, OpenAI, and ChatGPT.
+- **Usage Tracker & Auto-Switcher:** Real-time token usage monitoring with automatic failover to fallback models when limits are reached.
+- **Dynamic Cockpit:** A Node.js-powered web dashboard for live fleet monitoring, configuration, and usage metrics.
+- **Neural Link:** Safe, local data analysis bridge for IDE workspace auditing.
+- **Cyber-Ops Aesthetics:** Compact glass panels and operator-focused controls inspired by high-stakes security suites.
 
 ## What This Integrates
 
-The launcher routes every configured AI CLI through Agent Deck's `-c/--cmd`
-contract. Agent Deck has first-class support for `claude`, `gemini`,
-`opencode`, and `codex`; everything else is registered as a custom command.
-Gemini CLI is configured as the default model/CLI for new SpartanAI sessions.
+The launcher routes every configured AI CLI through Agent Deck's `-c/--cmd` contract. Gemini CLI is the default engine for all new SpartanAI sessions.
 
 Configured tools live in [config/ai-clis.tsv](config/ai-clis.tsv):
 

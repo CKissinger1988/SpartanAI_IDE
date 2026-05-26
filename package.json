@@ -1,7 +1,7 @@
 {
   "name": "SpartanAI_ide",
   "version": "1.0.0",
-  "description": "SpartanAI IDE is a terminal-first command center for running AI CLIs through [Agent Deck](https://github.com/asheshgoplani/agent-deck). It uses the same dark cyber-ops visual language as `C:\\GitHub\\SpartanAI_Security_Suite`: compact glass panels, cyan/emerald status accents, JetBrains Mono-inspired terminal layout, and operator-focused controls.",
+  "description": "SpartanAI IDE is a high-performance, terminal-first command center for orchestrating AI CLIs via [Agent Deck](https://github.com/asheshgoplani/agent-deck). It features real-time usage tracking, autonomous model switching, and a dynamic web cockpit.",
   "main": "index.js",
   "directories": {
     "doc": "docs"
