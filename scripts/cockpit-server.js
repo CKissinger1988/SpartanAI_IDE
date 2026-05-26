@@ -11,7 +11,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../web')));
 
-const ROOT_DIR = path.join(__dirname, '..');
+const ROOT_DIR = process.env.NODE_ENV === 'production' 
+  ? path.join(__dirname, '..') 
+  : path.join(__dirname, '..'); // They are actually the same in this structure, but we can add more logic if needed.
+
+// Ensure config files exist if missing
+const configDir = path.join(ROOT_DIR, 'config');
+if (!fs.existsSync(configDir)) {
+  fs.mkdirSync(configDir, { recursive: true });
+}
 
 function parseTSV(filePath) {
   const content = fs.readFileSync(filePath, 'utf-8');
@@ -43,6 +51,87 @@ app.get('/api/usage', (req, res) => {
   try {
     const usage = fs.readFileSync(path.join(ROOT_DIR, 'config/usage-tracker.json'), 'utf-8');
     res.json(JSON.parse(usage));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/config/settings', (req, res) => {
+  try {
+    const settingsPath = path.join(ROOT_DIR, 'config/spartan-settings.env');
+    const examplePath = path.join(ROOT_DIR, 'config/spartan-settings.env.example');
+    const targetPath = fs.existsSync(settingsPath) ? settingsPath : examplePath;
+    
+    const content = fs.readFileSync(targetPath, 'utf-8');
+    const settings = {};
+    content.split('\n').forEach(line => {
+      if (line && !line.startsWith('#') && line.includes('=')) {
+        const [key, ...value] = line.split('=');
+        settings[key.trim()] = value.join('=').trim();
+      }
+    });
+    res.json(settings);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/config/neural-link', (req, res) => {
+  try {
+    const filePath = path.join(ROOT_DIR, 'config/neural-link.json');
+    const content = fs.readFileSync(filePath, 'utf-8');
+    res.json(JSON.parse(content));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/config/neural-link', (req, res) => {
+  try {
+    const newConfig = req.body;
+    const filePath = path.join(ROOT_DIR, 'config/neural-link.json');
+    const currentConfig = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const mergedConfig = { ...currentConfig, ...newConfig };
+    fs.writeFileSync(filePath, JSON.stringify(mergedConfig, null, 2));
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/config/settings', (req, res) => {
+  try {
+    const newSettings = req.body;
+    const settingsPath = path.join(ROOT_DIR, 'config/spartan-settings.env');
+    const examplePath = path.join(ROOT_DIR, 'config/spartan-settings.env.example');
+    
+    let currentSettings = {};
+    if (fs.existsSync(settingsPath)) {
+      const content = fs.readFileSync(settingsPath, 'utf-8');
+      content.split('\n').forEach(line => {
+        if (line && !line.startsWith('#') && line.includes('=')) {
+          const [key, ...value] = line.split('=');
+          currentSettings[key.trim()] = value.join('=').trim();
+        }
+      });
+    } else if (fs.existsSync(examplePath)) {
+      const content = fs.readFileSync(examplePath, 'utf-8');
+      content.split('\n').forEach(line => {
+        if (line && !line.startsWith('#') && line.includes('=')) {
+          const [key, ...value] = line.split('=');
+          currentSettings[key.trim()] = value.join('=').trim();
+        }
+      });
+    }
+
+    const mergedSettings = { ...currentSettings, ...newSettings };
+    let content = '# SpartanAI Settings\n';
+    for (const [key, value] of Object.entries(mergedSettings)) {
+      content += `${key}=${value}\n`;
+    }
+    
+    fs.writeFileSync(settingsPath, content);
+    res.json({ success: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

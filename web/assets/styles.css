@@ -625,3 +625,37 @@ h1 {
     justify-self: start;
   }
 }
+
+/* Save Buttons & Inputs */
+.save-button {
+  margin-top: 1rem;
+  background: var(--cyan);
+  color: #000;
+  border: none;
+  border-radius: 0.35rem;
+  padding: 0.75rem 1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background 0.2s ease;
+}
+
+.save-button:hover {
+  background: #fff;
+}
+
+.input-row {
+  grid-template-columns: 1fr !important;
+}
+
+.input-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.api-key-input {
+  width: 100%;
+}

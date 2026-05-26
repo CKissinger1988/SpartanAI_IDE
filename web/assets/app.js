@@ -27,11 +27,50 @@ async function init() {
   const skillsData = await fetchData('/config/skills');
   const usageData = await fetchData('/usage');
   const status = await fetchData('/status');
+  const settings = await fetchData('/config/settings');
+  const neuralLink = await fetchData('/config/neural-link');
 
   const registryRows = document.querySelector("#registryRows");
   const cliSettingsRows = document.querySelector("#cliSettingsRows");
   const skillRows = document.querySelector("#skillRows");
   const usageRows = document.querySelector("#usageRows");
+  const apiKeyInputs = document.querySelector("#apiKeyInputs");
+
+  if (settings) {
+    // General Settings
+    ["AGENT_DECK_BIN", "AGENTDECK_PROFILE", "Spartan_DEFAULT_GROUP", "Spartan_DEFAULT_CLI", "Spartan_DEFAULT_MODEL", "Spartan_STYLE_SOURCE"].forEach(key => {
+      const input = document.querySelector(`#setting-${key}`);
+      if (input) input.value = settings[key] || "";
+    });
+
+    // API Keys
+    const apiKeys = [
+      "OPENAI_API_KEY",
+      "ANTHROPIC_API_KEY",
+      "GEMINI_API_KEY",
+      "GOOGLE_API_KEY",
+      "GITHUB_TOKEN",
+      "PERPLEXITY_API_KEY",
+      "FIRECRAWL_API_KEY",
+      "EXA_API_KEY",
+    ];
+
+    apiKeyInputs.innerHTML = apiKeys.map(key => `
+      <div class="settings-row input-row">
+        <label>
+          <span>${key}</span>
+          <input type="password" class="api-key-input" data-key="${key}" value="${settings[key] || ""}" placeholder="Enter key..." />
+        </label>
+      </div>
+    `).join("");
+  }
+
+  if (neuralLink) {
+    // Neural Link Settings
+    document.querySelector("#setting-HUB_ROOT").value = neuralLink.hub_root || "";
+    document.querySelector("#setting-QUEUE_PATH").value = neuralLink.queue_path || "";
+    document.querySelector("#setting-REPORTS_DIR").value = neuralLink.reports_dir || "";
+  }
 
   if (clis) {
     registryRows.innerHTML = clis
@@ -98,21 +137,69 @@ async function init() {
   }
 }
 
-// Static data that doesn't change yet
-const apiKeys = [
-  "OPENAI_API_KEY",
-  "ANTHROPIC_API_KEY",
-  "GEMINI_API_KEY",
-  "GOOGLE_API_KEY",
-  "GITHUB_TOKEN",
-  "PERPLEXITY_API_KEY",
-  "FIRECRAWL_API_KEY",
-  "EXA_API_KEY",
-];
+async function saveSettings(data) {
+  try {
+    const response = await fetch(`${API_BASE}/config/settings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (result.success) {
+      alert("Settings saved successfully!");
+    } else {
+      alert("Error saving settings: " + result.error);
+    }
+  } catch (err) {
+    console.error("Error saving settings:", err);
+    alert("Failed to save settings.");
+  }
+}
 
-document.querySelector("#apiKeyRows").innerHTML = apiKeys
-  .map((key) => settingsRow(key, "environment variable", "external"))
-  .join("");
+async function saveNeuralLink(data) {
+  try {
+    const response = await fetch(`${API_BASE}/config/neural-link`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (result.success) {
+      alert("Neural Link settings saved successfully!");
+    } else {
+      alert("Error saving settings: " + result.error);
+    }
+  } catch (err) {
+    console.error("Error saving settings:", err);
+    alert("Failed to save settings.");
+  }
+}
+
+document.querySelector("#saveGeneralSettings").addEventListener("click", () => {
+  const data = {};
+  ["AGENT_DECK_BIN", "AGENTDECK_PROFILE", "Spartan_DEFAULT_GROUP", "Spartan_DEFAULT_CLI", "Spartan_DEFAULT_MODEL", "Spartan_STYLE_SOURCE"].forEach(key => {
+    const input = document.querySelector(`#setting-${key}`);
+    if (input) data[key] = input.value;
+  });
+  saveSettings(data);
+});
+
+document.querySelector("#saveApiKeys").addEventListener("click", () => {
+  const data = {};
+  document.querySelectorAll(".api-key-input").forEach(input => {
+    data[input.dataset.key] = input.value;
+  });
+  saveSettings(data);
+});
+
+document.querySelector("#saveFileSettings").addEventListener("click", () => {
+  const data = {
+    hub_root: document.querySelector("#setting-HUB_ROOT").value,
+    queue_path: document.querySelector("#setting-QUEUE_PATH").value,
+    reports_dir: document.querySelector("#setting-REPORTS_DIR").value
+  };
+  saveNeuralLink(data);
+});
 
 // UI logic
 const drawer = document.querySelector("#settingsDrawer");

@@ -8,3 +8,5 @@ config/spartan-settings.env
 data/neural_link/reports/*
 data/neural_link/brainbridge_queue.jsonl
 !data/neural_link/reports/.gitkeep
+
+dist/

@@ -135,25 +135,35 @@
         <div class="settings-section active" data-settings-section="general">
           <label>
             <span>Agent Deck binary</span>
-            <input value="/home/creator/.local/bin/agent-deck" />
+            <input id="setting-AGENT_DECK_BIN" value="" />
           </label>
           <label>
             <span>Agent Deck profile</span>
-            <input value="default" />
+            <input id="setting-AGENTDECK_PROFILE" value="" />
           </label>
           <label>
             <span>Default launch group</span>
-            <input value="Spartan/core" />
+            <input id="setting-Spartan_DEFAULT_GROUP" value="" />
+          </label>
+          <label>
+            <span>Default CLI</span>
+            <input id="setting-Spartan_DEFAULT_CLI" value="" />
+          </label>
+          <label>
+            <span>Default Model</span>
+            <input id="setting-Spartan_DEFAULT_MODEL" value="" />
           </label>
           <label>
             <span>Style source</span>
-            <input value="/mnt/c/GitHub/SpartanAI_Security_Suite" />
+            <input id="setting-Spartan_STYLE_SOURCE" value="" />
           </label>
+          <button class="save-button" id="saveGeneralSettings">Apply Changes</button>
         </div>
 
         <div class="settings-section" data-settings-section="api">
-          <p class="settings-note">Secrets stay in environment variables or config/spartan-settings.env. This cockpit only lists key names.</p>
-          <div class="settings-list" id="apiKeyRows"></div>
+          <p class="settings-note">Secrets are saved to config/spartan-settings.env. Environment variables take precedence if set.</p>
+          <div class="settings-list" id="apiKeyInputs"></div>
+          <button class="save-button" id="saveApiKeys">Save API Keys</button>
         </div>
 
         <div class="settings-section" data-settings-section="mcp">
@@ -165,6 +175,20 @@
         </div>
 
         <div class="settings-section" data-settings-section="files">
+          <p class="settings-note">Configure local paths for Neural Link and BrainBridge integration.</p>
+          <label>
+            <span>Hub Root</span>
+            <input id="setting-HUB_ROOT" value="" placeholder="/path/to/hub" />
+          </label>
+          <label>
+            <span>Queue Path</span>
+            <input id="setting-QUEUE_PATH" value="" placeholder="data/neural_link/brainbridge_queue.jsonl" />
+          </label>
+          <label>
+            <span>Reports Directory</span>
+            <input id="setting-REPORTS_DIR" value="" placeholder="data/neural_link/reports" />
+          </label>
+          <button class="save-button" id="saveFileSettings">Save Path Settings</button>
           <div class="settings-list" id="localFileRows"></div>
         </div>
 
