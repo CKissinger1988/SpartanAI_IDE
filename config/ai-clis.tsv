@@ -1,0 +1,15 @@
+# id	label	command	group	accent	notes
+claude	Claude Code	claude	sentinel/core	cyan	First-class Agent Deck tool when installed.
+codex	OpenAI Codex	codex	sentinel/core	emerald	Detected in this workspace via the Codex WSL shim.
+gemini	Google Gemini	gemini	sentinel/core	amber	Detected in this workspace via the user npm path.
+opencode	OpenCode	opencode	sentinel/core	violet	Detected in this workspace via the user npm path.
+aider	Aider	aider	sentinel/pairing	green	Custom Agent Deck command.
+openai	OpenAI CLI	openai	sentinel/api	cyan	Custom Agent Deck command.
+copilot	GitHub Copilot	copilot	sentinel/pairing	blue	Custom Agent Deck command.
+cursor	Cursor Agent	cursor-agent	sentinel/editors	cyan	Custom Agent Deck command.
+qwen	Qwen Code	qwen	sentinel/models	red	Custom Agent Deck command.
+amp	Amp	amp	sentinel/pairing	pink	Custom Agent Deck command.
+goose	Goose	goose	sentinel/ops	orange	Custom Agent Deck command.
+crush	Crush	crush	sentinel/ops	red	Agent Deck has detection code upstream; command is still passed via -c.
+continue	Continue CLI	continue	sentinel/editors	blue	Custom Agent Deck command.
+openhands	OpenHands	openhands	sentinel/ops	emerald	Custom Agent Deck command.
