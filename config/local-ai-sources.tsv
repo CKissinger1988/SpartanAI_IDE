@@ -6,11 +6,11 @@ gemini_global	Gemini Global	/mnt/c/Users/ckiss/.gemini/GEMINI.md	instructions	Gl
 antigravity_settings	Antigravity CLI	/mnt/c/Users/ckiss/.gemini/antigravity-cli/settings.json	settings	Gemini Antigravity CLI settings.
 antigravity_mcp	Antigravity MCP	/mnt/c/Users/ckiss/.gemini/antigravity/mcp_config.json	mcp	Local MCP server configuration.
 agent_deck_state	Agent Deck State	/home/creator/.agent-deck/profiles/default/state.db	state	Agent Deck default profile state database.
-security_agents	Sentinel Agents	/mnt/c/GitHub/SentinelAI_Security_Suite/AGENTS.md.tmp	instructions	SentinelAI Security Suite agent instructions.
-security_claude	Sentinel Claude	/mnt/c/GitHub/SentinelAI_Security_Suite/CLAUDE.md.tmp	instructions	SentinelAI Security Suite Claude instructions.
-security_gemini	Sentinel Gemini	/mnt/c/GitHub/SentinelAI_Security_Suite/GEMINI.md.tmp	instructions	SentinelAI Security Suite Gemini instructions.
-creator_mandates	Creator Mandates	/mnt/c/GitHub/SentinelAI_Security_Suite/jarvis_mandates.txt	mandates	Creator/Jarvis mandate source.
-hub_master	Hub Master	/mnt/c/GitHub/SentinelAI_Hub_Master	settings	Jarvis and BrainBridge root.
-hub_jarvis	Jarvis Core	/mnt/c/GitHub/SentinelAI_Hub_Master/backend/core/CognitiveCore/jarvis.py	core	Hub Master Jarvis orchestrator module.
-hub_brain_bridge	BrainBridge	/mnt/c/GitHub/SentinelAI_Hub_Master/backend/core/brain_bridge.py	core	Hub Master BrainBridge module.
-neural_link_config	Neural Link	/mnt/c/Users/ckiss/OneDrive/Documentos/SentinelAI_IDE/config/neural-link.json	settings	Local safe Neural Link configuration.
+security_agents	Spartan Agents	/mnt/c/GitHub/SpartanAI_Security_Suite/AGENTS.md.tmp	instructions	SpartanAI Security Suite agent instructions.
+security_claude	Spartan Claude	/mnt/c/GitHub/SpartanAI_Security_Suite/CLAUDE.md.tmp	instructions	SpartanAI Security Suite Claude instructions.
+security_gemini	Spartan Gemini	/mnt/c/GitHub/SpartanAI_Security_Suite/GEMINI.md.tmp	instructions	SpartanAI Security Suite Gemini instructions.
+creator_mandates	Creator Mandates	/mnt/c/GitHub/SpartanAI_Security_Suite/jarvis_mandates.txt	mandates	Creator/Jarvis mandate source.
+hub_master	Hub Master	/mnt/c/GitHub/SpartanAI_Hub_Master	settings	Jarvis and BrainBridge root.
+hub_jarvis	Jarvis Core	/mnt/c/GitHub/SpartanAI_Hub_Master/backend/core/CognitiveCore/jarvis.py	core	Hub Master Jarvis orchestrator module.
+hub_brain_bridge	BrainBridge	/mnt/c/GitHub/SpartanAI_Hub_Master/backend/core/brain_bridge.py	core	Hub Master BrainBridge module.
+neural_link_config	Neural Link	/mnt/c/Users/ckiss/OneDrive/Documentos/SpartanAI_IDE/config/neural-link.json	settings	Local safe Neural Link configuration.

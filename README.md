@@ -1,8 +1,8 @@
-# SentinelAI IDE Agent Deck Console
+# SpartanAI IDE Agent Deck Console
 
-SentinelAI IDE is a terminal-first command center for running AI CLIs through
+SpartanAI IDE is a terminal-first command center for running AI CLIs through
 [Agent Deck](https://github.com/asheshgoplani/agent-deck). It uses the same
-dark cyber-ops visual language as `C:\GitHub\SentinelAI_Security_Suite`: compact
+dark cyber-ops visual language as `C:\GitHub\SpartanAI_Security_Suite`: compact
 glass panels, cyan/emerald status accents, JetBrains Mono-inspired terminal
 layout, and operator-focused controls.
 
@@ -11,7 +11,7 @@ layout, and operator-focused controls.
 The launcher routes every configured AI CLI through Agent Deck's `-c/--cmd`
 contract. Agent Deck has first-class support for `claude`, `gemini`,
 `opencode`, and `codex`; everything else is registered as a custom command.
-Gemini CLI is configured as the default model/CLI for new SentinelAI sessions.
+Gemini CLI is configured as the default model/CLI for new SpartanAI sessions.
 
 Configured tools live in [config/ai-clis.tsv](config/ai-clis.tsv):
 
@@ -33,26 +33,26 @@ Configured tools live in [config/ai-clis.tsv](config/ai-clis.tsv):
 ## Run The Terminal GUI
 
 ```bash
-./bin/sentinel-agent-deck
+./bin/spartan-agent-deck
 ```
 
 Useful direct commands:
 
 ```bash
-./bin/sentinel-agent-deck doctor
-./bin/sentinel-agent-deck launch
-./bin/sentinel-agent-deck status
-./bin/sentinel-agent-deck list
-./bin/sentinel-agent-deck web
-./bin/sentinel-agent-deck settings
-./bin/sentinel-agent-deck neural-link
+./bin/spartan-agent-deck doctor
+./bin/spartan-agent-deck launch
+./bin/spartan-agent-deck status
+./bin/spartan-agent-deck list
+./bin/spartan-agent-deck web
+./bin/spartan-agent-deck settings
+./bin/spartan-agent-deck neural-link
 ```
 
 Import all local AI skills into Agent Deck's skill pool:
 
 ```bash
 ./scripts/import-ai-skills.sh
-./bin/sentinel-agent-deck skills
+./bin/spartan-agent-deck skills
 ```
 
 The launcher expects `agent-deck` to be installed. This workspace was verified
@@ -61,7 +61,7 @@ launcher also checks that path automatically when it is not on `PATH`.
 
 ## Static Cockpit Preview
 
-Open [web/index.html](web/index.html) in a browser for the Sentinel-styled
+Open [web/index.html](web/index.html) in a browser for the Spartan-styled
 cockpit mockup. It does not execute commands from the browser; it documents the
 same command model used by the terminal GUI.
 
@@ -72,14 +72,14 @@ the AI CLI/skill registries.
 ## Neural Link
 
 The Neural Link connects this IDE to
-`C:\GitHub\SentinelAI_Hub_Master` for local data analysis and BrainBridge-ready
+`C:\GitHub\SpartanAI_Hub_Master` for local data analysis and BrainBridge-ready
 assimilation queues. It does not start Jarvis or run autonomous network,
 credential, prompt-injection, or lateral-movement routines.
 
 ```bash
 ./scripts/neural-link.py status
 ./scripts/neural-link.py analyze .
-./scripts/neural-link.py analyze /mnt/c/GitHub/SentinelAI_Hub_Master
+./scripts/neural-link.py analyze /mnt/c/GitHub/SpartanAI_Hub_Master
 ./scripts/neural-link.py feed
 ```
 
@@ -88,13 +88,13 @@ credential, prompt-injection, or lateral-movement routines.
 Launch a detected CLI:
 
 ```bash
-agent-deck launch . -g sentinel/agents -t "Codex Workspace" -c "codex"
+agent-deck launch . -g Spartan/agents -t "Codex Workspace" -c "codex"
 ```
 
 Launch a custom CLI:
 
 ```bash
-agent-deck launch . -g sentinel/agents -t "Aider Workspace" -c "aider"
+agent-deck launch . -g Spartan/agents -t "Aider Workspace" -c "aider"
 ```
 
 Attach to a session:

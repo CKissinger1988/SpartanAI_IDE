@@ -150,7 +150,7 @@ def queue_for_brainbridge(analysis: dict, report_json: Path, report_md: Path, co
     queue_path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "queued_at": utc_now(),
-        "source": "sentinelai_ide_neural_link",
+        "source": "SpartanAI_ide_neural_link",
         "type": "local_analysis",
         "target": analysis["target"],
         "report_json": str(report_json),
@@ -175,7 +175,7 @@ def status(config: dict) -> None:
         "ai_assimilation": hub / config["ai_assimilation_module"],
         "queue": ROOT / config["queue_path"],
     }
-    print("SentinelAI Neural Link")
+    print("SpartanAI Neural Link")
     for name, path in checks.items():
         state = "ONLINE" if path.exists() else "MISSING"
         print(f"  {name:16} {state:8} {path}")

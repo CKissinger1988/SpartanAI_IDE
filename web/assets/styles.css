@@ -232,6 +232,54 @@ h1 {
   display: grid;
 }
 
+.usage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.usage-card {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem;
+  border-radius: 0.4rem;
+}
+
+.usage-card h4 {
+  margin: 0 0 0.75rem;
+  color: white;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.usage-bar {
+  height: 0.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0.2rem;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+}
+
+.usage-progress {
+  height: 100%;
+  background: var(--cyan);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.usage-card.limit-reached .usage-progress {
+  background: var(--red);
+}
+
+.usage-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+}
+
 .registry-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.45fr) 6.5rem;

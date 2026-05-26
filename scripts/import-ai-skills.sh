@@ -59,7 +59,7 @@ done
 
 mv "$tmp" "$REGISTRY"
 
-printf "SentinelAI skill import complete\n"
+printf "SpartanAI skill import complete\n"
 printf "  discovered: %d\n" "$count"
 printf "  linked:     %d\n" "$linked"
 printf "  pool:       %s\n" "$POOL_DIR"

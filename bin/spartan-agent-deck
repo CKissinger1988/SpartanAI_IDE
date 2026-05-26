@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REGISTRY="$ROOT_DIR/config/ai-clis.tsv"
 SKILLS_REGISTRY="$ROOT_DIR/config/ai-skills.tsv"
 SOURCES="$ROOT_DIR/config/local-ai-sources.tsv"
-SETTINGS_FILE="$ROOT_DIR/config/sentinel-settings.env"
+SETTINGS_FILE="$ROOT_DIR/config/spartan-settings.env"
 AGENT_DECK_BIN="${AGENT_DECK_BIN:-}"
 
 if [[ -f "$SETTINGS_FILE" ]]; then
@@ -52,7 +52,7 @@ pause() {
 banner() {
   clear 2>/dev/null || true
   printf "${CYAN}${BOLD}"
-  printf "  SentinelAI Agent Deck Console\n"
+  printf "  SpartanAI Agent Deck Console\n"
   printf "${RESET}${DIM}  AI CLI fleet control // Agent Deck bridge // terminal GUI${RESET}\n"
   printf "${SLATE}  ------------------------------------------------------------${RESET}\n"
 }
@@ -102,9 +102,9 @@ settings_view() {
     panel_line "agent-deck" "${RED}missing${RESET}"
   fi
   panel_line "profile" "${AGENTDECK_PROFILE:-default}"
-  panel_line "default group" "${SENTINEL_DEFAULT_GROUP:-sentinel/core}"
-  panel_line "default cli" "${SENTINEL_DEFAULT_CLI:-gemini}"
-  panel_line "default model" "${SENTINEL_DEFAULT_MODEL:-gemini-cli}"
+  panel_line "default group" "${Spartan_DEFAULT_GROUP:-Spartan/core}"
+  panel_line "default cli" "${Spartan_DEFAULT_CLI:-gemini}"
+  panel_line "default model" "${Spartan_DEFAULT_MODEL:-gemini-cli}"
 
   printf "\n${CYAN}${BOLD}  API Key Environment${RESET}\n"
   for key in OPENAI_API_KEY ANTHROPIC_API_KEY GEMINI_API_KEY GOOGLE_API_KEY GITHUB_TOKEN PERPLEXITY_API_KEY FIRECRAWL_API_KEY EXA_API_KEY; do
@@ -161,7 +161,7 @@ neural_link_menu() {
     printf "  ${BOLD}1${RESET}. Neural Link status\n"
     printf "  ${BOLD}2${RESET}. Analyze this IDE workspace\n"
     printf "  ${BOLD}3${RESET}. Analyze Hub Master\n"
-    printf "  ${BOLD}4${RESET}. Analyze Sentinel Security Suite\n"
+    printf "  ${BOLD}4${RESET}. Analyze Spartan Security Suite\n"
     printf "  ${BOLD}5${RESET}. Attempt BrainBridge feed from queue\n"
     printf "  ${BOLD}b${RESET}. Back\n\n"
     printf "${SLATE}neural-link@nexusai#${RESET} "
@@ -169,8 +169,8 @@ neural_link_menu() {
     case "$choice" in
       1) "$ROOT_DIR/scripts/neural-link.py" status; pause ;;
       2) "$ROOT_DIR/scripts/neural-link.py" analyze "$ROOT_DIR"; pause ;;
-      3) "$ROOT_DIR/scripts/neural-link.py" analyze "/mnt/c/GitHub/SentinelAI_Hub_Master"; pause ;;
-      4) "$ROOT_DIR/scripts/neural-link.py" analyze "/mnt/c/GitHub/SentinelAI_Security_Suite"; pause ;;
+      3) "$ROOT_DIR/scripts/neural-link.py" analyze "/mnt/c/GitHub/SpartanAI_Hub_Master"; pause ;;
+      4) "$ROOT_DIR/scripts/neural-link.py" analyze "/mnt/c/GitHub/SpartanAI_Security_Suite"; pause ;;
       5) "$ROOT_DIR/scripts/neural-link.py" feed --limit 10; pause ;;
       b|B) return ;;
       *) printf "${RED}unknown command${RESET}\n"; sleep 1 ;;
@@ -217,7 +217,7 @@ settings_menu() {
       7) import_skills; pause ;;
       8)
         if [[ ! -f "$SETTINGS_FILE" ]]; then
-          cp "$ROOT_DIR/config/sentinel-settings.env.example" "$SETTINGS_FILE"
+          cp "$ROOT_DIR/config/spartan-settings.env.example" "$SETTINGS_FILE"
         fi
         "${EDITOR:-nano}" "$SETTINGS_FILE"
         ;;
@@ -284,6 +284,18 @@ launch_session() {
   }
 
   IFS=$'\t' read -r id label cmd group <<< "$selected"
+
+  # Usage Resolution
+  local resolved_cmd="$cmd"
+  if type -P node >/dev/null 2>&1; then
+    resolved_cmd=$(node "$ROOT_DIR/scripts/usage-manager.js" resolve "$cmd")
+    if [[ "$resolved_cmd" != "$cmd" ]]; then
+      printf "\n${AMBER}${BOLD}AUTO-SWITCHER:${RESET} ${cmd} limit reached. Using ${resolved_cmd} instead.\n"
+      # Find the label for the resolved command
+      label=$(grep -P "\t${resolved_cmd}\t" "$REGISTRY" | awk -F'\t' '{print $2}')
+    fi
+  fi
+
   printf "\n${SLATE}workspace path [default: %s]:${RESET} " "$PWD"
   read -r path
   path="${path:-$PWD}"
@@ -293,7 +305,7 @@ launch_session() {
   printf "${SLATE}initial message [optional]:${RESET} "
   read -r message
 
-  local command=("$(agent_deck_cmd)" launch "$path" -g "$group" -t "$title" -c "$cmd")
+  local command=("$(agent_deck_cmd)" launch "$path" -g "$group" -t "$title" -c "$resolved_cmd")
   if [[ -n "$message" ]]; then
     command+=(-m "$message")
   fi
@@ -301,6 +313,12 @@ launch_session() {
   printf "\n${AMBER}exec:${RESET} "
   printf "%q " "${command[@]}"
   printf "\n\n"
+
+  # Track launch (1 usage point)
+  if type -P node >/dev/null 2>&1; then
+    node "$ROOT_DIR/scripts/usage-manager.js" track "$resolved_cmd" 1
+  fi
+
   "${command[@]}"
 }
 
@@ -323,12 +341,12 @@ setup_conductor() {
     printf "${RED}agent-deck is not installed.${RESET}\n"
     return 1
   fi
-  printf "${SLATE}conductor name [sentinel]:${RESET} "
+  printf "${SLATE}conductor name [Spartan]:${RESET} "
   read -r name
-  name="${name:-sentinel}"
-  printf "${SLATE}description [SentinelAI IDE fleet]:${RESET} "
+  name="${name:-Spartan}"
+  printf "${SLATE}description [SpartanAI IDE fleet]:${RESET} "
   read -r desc
-  desc="${desc:-SentinelAI IDE fleet}"
+  desc="${desc:-SpartanAI IDE fleet}"
   "$(agent_deck_cmd)" conductor setup "$name" --description "$desc"
 }
 
@@ -342,6 +360,17 @@ web_ui() {
   "$(agent_deck_cmd)" web --listen 127.0.0.1:8420
 }
 
+cockpit_ui() {
+  banner
+  printf "${CYAN}Starting SpartanAI Cockpit Backend...${RESET}\n"
+  if ! type -P node >/dev/null 2>&1; then
+    printf "${RED}node is not installed. Node.js is required for the cockpit backend.${RESET}\n"
+    return 1
+  fi
+  printf "Server: http://localhost:8421\n"
+  node "$ROOT_DIR/scripts/cockpit-server.js"
+}
+
 main_menu() {
   while true; do
     banner
@@ -352,11 +381,12 @@ main_menu() {
     printf "  ${BOLD}5${RESET}. Attach to session\n"
     printf "  ${BOLD}6${RESET}. Setup conductor\n"
     printf "  ${BOLD}7${RESET}. Start Agent Deck web UI\n"
-    printf "  ${BOLD}8${RESET}. Settings\n"
-    printf "  ${BOLD}9${RESET}. Imported AI skills\n"
-    printf "  ${BOLD}10${RESET}. Neural Link to Jarvis/BrainBridge\n"
+    printf "  ${BOLD}8${RESET}. Start SpartanAI Cockpit (Dynamic)\n"
+    printf "  ${BOLD}9${RESET}. Settings\n"
+    printf "  ${BOLD}10${RESET}. Imported AI skills\n"
+    printf "  ${BOLD}11${RESET}. Neural Link to Jarvis/BrainBridge\n"
     printf "  ${BOLD}q${RESET}. Quit\n\n"
-    printf "${SLATE}sentinel@nexusai#${RESET} "
+    printf "${SLATE}Spartan@nexusai#${RESET} "
     read -r choice
     case "$choice" in
       1) doctor; pause ;;
@@ -366,9 +396,10 @@ main_menu() {
       5) attach_session ;;
       6) setup_conductor; pause ;;
       7) web_ui ;;
-      8) settings_menu ;;
-      9) skills_view; pause ;;
-      10) neural_link_menu ;;
+      8) cockpit_ui ;;
+      9) settings_menu ;;
+      10) skills_view; pause ;;
+      11) neural_link_menu ;;
       q|Q) exit 0 ;;
       *) printf "${RED}unknown command${RESET}\n"; sleep 1 ;;
     esac
@@ -389,5 +420,6 @@ case "${1:-menu}" in
   import-skills) import_skills ;;
   neural-link) neural_link_menu ;;
   web) web_ui ;;
-  *) printf "usage: %s [menu|doctor|status|list|launch|attach|conductor|settings|sources|skills|import-skills|neural-link|web]\n" "$0"; exit 2 ;;
+  cockpit) cockpit_ui ;;
+  *) printf "usage: %s [menu|doctor|status|list|launch|attach|conductor|settings|sources|skills|import-skills|neural-link|web|cockpit]\n" "$0"; exit 2 ;;
 esac

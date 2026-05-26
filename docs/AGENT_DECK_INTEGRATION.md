@@ -17,11 +17,11 @@ agent-deck web --listen 127.0.0.1:8420
 The `-c/--cmd` value may be a built-in Agent Deck tool such as `claude`,
 `gemini`, `opencode`, or `codex`, or any installed CLI command with arguments.
 
-## SentinelAI Layer
+## SpartanAI Layer
 
-[../bin/sentinel-agent-deck](../bin/sentinel-agent-deck) reads
+[../bin/spartan-agent-deck](../bin/spartan-agent-deck) reads
 [../config/ai-clis.tsv](../config/ai-clis.tsv), detects which commands are
-available, and launches them through Agent Deck with Sentinel group defaults.
+available, and launches them through Agent Deck with Spartan group defaults.
 
 The launcher does not hide Agent Deck. It prints the exact command before
 execution so every action is auditable.
@@ -31,12 +31,12 @@ execution so every action is auditable.
 Add a tab-separated row to `config/ai-clis.tsv`:
 
 ```text
-mycli	My CLI	mycli --some-flag	sentinel/custom	cyan	Custom Agent Deck command.
+mycli	My CLI	mycli --some-flag	Spartan/custom	cyan	Custom Agent Deck command.
 ```
 
 Then run:
 
 ```bash
-./bin/sentinel-agent-deck doctor
-./bin/sentinel-agent-deck launch
+./bin/spartan-agent-deck doctor
+./bin/spartan-agent-deck launch
 ```
